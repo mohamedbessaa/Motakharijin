@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Motakharijin — Guide de la plateforme</title>
+<style>
+  @page { size: A4; margin: 15mm 14mm 15mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #1d1d1f; font-size: 10pt; line-height: 1.45; margin: 0; }
+  .band { background: linear-gradient(135deg, #0b2a5b, #123a7a); color: #fff; border-radius: 10px; padding: 16px 20px; margin-bottom: 12px; }
+  .band .kicker { font-size: 8.5pt; letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
+  .band h1 { margin: 4px 0 2px; font-size: 20pt; }
+  .band p { margin: 0; opacity: .9; }
+  h2 { font-size: 13pt; margin: 16px 0 6px; color: #0b2a5b; border-bottom: 1px solid #d9d9df; padding-bottom: 3px; }
+  h3 { font-size: 11.5pt; margin: 0 0 4px; }
+  p { margin: 4px 0; }
+  ul { margin: 3px 0 3px 17px; padding: 0; }
+  li { margin: 2px 0; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 8px 0; }
+  .step { border: 1px solid #d9d9df; border-radius: 8px; padding: 8px 9px; background: #fff; }
+  .step .n { display: inline-block; width: 20px; height: 20px; border-radius: 50%; background: #007aff; color: #fff; text-align: center; font-weight: 700; font-size: 9pt; line-height: 20px; margin-inline-end: 5px; }
+  .step b { font-size: 10pt; }
+  .step div { font-size: 9pt; color: #444; margin-top: 3px; }
+  .dots span { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin: 0 3px 0 8px; vertical-align: middle; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 9.3pt; }
+  th, td { border-bottom: 1px solid #e2e2e7; padding: 4px 5px; text-align: left; vertical-align: top; }
+  th { background: #f2f2f5; font-size: 8.5pt; text-transform: uppercase; letter-spacing: .02em; color: #444; }
+  .matrix td, .matrix th { text-align: center; }
+  .matrix td:first-child, .matrix th:first-child { text-align: left; }
+  .y { color: #248a3d; font-weight: 700; }
+  .p { color: #b25000; font-weight: 700; }
+  .n0 { color: #aaa; }
+  .role { border: 1px solid #d9d9df; border-left: 5px solid var(--c); border-radius: 8px; padding: 9px 12px; margin: 8px 0; break-inside: avoid; background: #fff; }
+  .role .who { font-size: 9pt; color: #555; margin-bottom: 4px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tag { display: inline-block; font-size: 8pt; font-weight: 700; padding: 1px 7px; border-radius: 10px; background: #eef3fd; color: #0b2a5b; margin-inline-start: 6px; vertical-align: middle; }
+  .rule { background: #f2f6fd; border-radius: 6px; padding: 7px 11px; margin: 5px 0; break-inside: avoid; }
+  .foot { margin-top: 12px; font-size: 8.5pt; color: #777; border-top: 1px solid #e2e2e7; padding-top: 6px; }
+  .pb { break-before: page; }
+  .avoid { break-inside: avoid; }
+</style>
+</head>
+<body>
+  <div class="band">
+    <div class="kicker">Université de la Formation Continue — SDED</div>
+    <h1>Plateforme Motakharijin (المتخرجين)</h1>
+    <p>Guide de présentation : à quoi sert la plateforme, les rôles, et ce que chacun peut faire</p>
+  </div>
+
+  <h2>1. À quoi sert la plateforme ?</h2>
+  <p>Motakharijin numérise et contrôle les <b>dossiers des étudiants diplômés</b> (Licence <b>L3</b> et Master <b>M2</b>)
+    des <b>54 centres régionaux</b>. Les centres déposent les pièces justificatives (baccalauréat, relevés de notes, diplôme de licence…),
+    la <b>direction centrale (SDED)</b> les audite, valide ou rejette chaque dossier, puis édite les <b>procès-verbaux officiels</b>.
+    Tout se fait en ligne, en <b>français et en arabe</b>, avec un historique complet de chaque action.</p>
+
+  <h2>2. Le parcours d’un dossier</h2>
+  <div class="steps avoid">
+    <div class="step"><span class="n">1</span><b>Import de la liste</b><div>La SDED importe le fichier Excel national des diplômés de l’année ; chaque étudiant est affecté automatiquement à son centre.</div></div>
+    <div class="step"><span class="n">2</span><b>Numérisation</b><div>Les opérateurs du centre photographient ou scannent les pièces demandées et les déposent dans le dossier.</div></div>
+    <div class="step"><span class="n">3</span><b>Dossier complet</b><div>Quand toutes les pièces obligatoires sont déposées, le dossier passe automatiquement « En attente d’audit ».</div></div>
+    <div class="step"><span class="n">4</span><b>Audit</b><div>Un auditeur examine les pièces et <b>valide</b> le dossier, ou le <b>rejette</b> en indiquant les motifs.</div></div>
+    <div class="step"><span class="n">5</span><b>Correction</b><div>En cas de rejet, le centre voit les motifs, remplace les pièces concernées et renvoie le dossier en audit.</div></div>
+    <div class="step"><span class="n">6</span><b>PV et archive</b><div>Les dossiers validés figurent au procès-verbal officiel. En fin d’année, la campagne est archivée et scellée.</div></div>
+  </div>
+  <p class="dots">État d’un dossier : <span style="background:#ff3b30"></span>Incomplet (aucune pièce)
+    <span style="background:#9a9aa1"></span>Partiel <span style="background:#34c759"></span>Complet —
+    Décision d’audit : Non prêt → En attente → <b>Validé</b> ou <b>Rejeté</b> (→ Corrigé → nouvel audit).</p>
+
+  <h2>3. Les six rôles en un coup d’œil</h2>
+  <table class="avoid">
+    <tr><th style="width:24%">Rôle</th><th style="width:26%">Qui</th><th style="width:20%">Périmètre</th><th>Mission principale</th></tr>
+    <tr><td><b>Administrateur central</b></td><td>Direction SDED / Centre de calcul</td><td>National</td><td>Configure toute la plateforme et gère les comptes</td></tr>
+    <tr><td><b>Auditeur central</b></td><td>Équipe d’audit SDED</td><td>National</td><td>Audite les dossiers, importe les listes, édite les PV, encadre les sous-auditeurs</td></tr>
+    <tr><td><b>Sous-auditeur</b></td><td>Auditeur délégué</td><td>Centres et cycles assignés</td><td>Audite les dossiers de son périmètre</td></tr>
+    <tr><td><b>Directeur de centre</b></td><td>Responsable d’un centre régional</td><td>Son centre</td><td>Gère son équipe, suit l’avancement et la productivité</td></tr>
+    <tr><td><b>Opérateur Licence (L3)</b></td><td>Agent du centre</td><td>Son centre, L3</td><td>Numérise les dossiers Licence</td></tr>
+    <tr><td><b>Opérateur Master (M2)</b></td><td>Agent du centre</td><td>Son centre, M2</td><td>Numérise les dossiers Master</td></tr>
+  </table>
+
+  <h2 class="pb">4. Ce que chaque rôle peut faire — et comment</h2>
+
+  <div class="role" style="--c:#d70015">
+    <h3>Administrateur central <span class="tag">National</span></h3>
+    <div class="who">Direction SDED — accès complet à la configuration.</div>
+    <div class="cols">
+      <ul>
+        <li><b>Utilisateurs & rôles</b> : créer, modifier, désactiver les comptes ; consulter l’historique d’un utilisateur.</li>
+        <li><b>Catalogue des spécialités</b> et <b>motifs de rejet</b> utilisés par les auditeurs.</li>
+        <li><b>Règles documentaires</b> : pièces obligatoires en L3 et M2, exceptions par spécialité.</li>
+        <li><b>Centres régionaux</b> : créer, modifier, activer ou désactiver un centre.</li>
+      </ul>
+      <ul>
+        <li><b>Années & archives</b> : clôturer l’année et ouvrir la suivante (l’année clôturée devient lecture seule).</li>
+        <li><b>Configuration d’importation</b> : noms des colonnes du fichier Excel national.</li>
+        <li><b>Étudiants étrangers</b> : identifier les étudiants et définir leurs pièces supplémentaires.</li>
+        <li>Accès au poste d’audit, aux PV et aux statistiques nationales.</li>
+      </ul>
+    </div>
+    <p><b>Comment :</b> menu latéral de la « Console d’administration » ; chaque rubrique ouvre sa page de gestion.</p>
+  </div>
+
+  <div class="role" style="--c:#b25000">
+    <h3>Auditeur central <span class="tag">National</span></h3>
+    <div class="who">Équipe d’audit SDED — contrôle de conformité de tous les centres.</div>
+    <div class="cols">
+      <ul>
+        <li><b>Liste des étudiants</b> : liste compacte à gauche, dossier et <b>toutes les pièces affichées ensemble</b> à droite.</li>
+        <li><b>Décision rapide</b> : case ✓ pour valider, case ✕ pour rejeter avec motifs.</li>
+        <li><b>Mode focus</b> : audit en série avec raccourcis clavier (valider / rejeter / passer).</li>
+        <li><b>Clic droit</b> sur un étudiant : détails de validation (qui, quand, motifs), note personnelle, transfert.</li>
+      </ul>
+      <ul>
+        <li><b>Importation nationale</b> de la liste de l’année, et <b>ajout complémentaire</b> des étudiants oubliés (sans doublons).</li>
+        <li><b>Procès-verbaux</b> : validés, rejetés (avec motifs), en attente, non prêts — au choix.</li>
+        <li><b>Sous-auditeurs</b> : créer les comptes, assigner les périmètres, <b>suivi détaillé</b> de leur activité.</li>
+        <li><b>Statistiques</b> personnelles et d’équipe ; étudiants étrangers ; transferts.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="role" style="--c:#5856d6">
+    <h3>Sous-auditeur <span class="tag">Périmètre assigné</span></h3>
+    <div class="who">Auditeur délégué — limité aux centres et cycles (L3 / M2) que l’auditeur central lui a confiés.</div>
+    <ul>
+      <li>Les mêmes outils d’audit que l’auditeur central (liste, décisions, mode focus, PV, étudiants étrangers, transferts),
+        <b>uniquement dans son périmètre</b>.</li>
+      <li>Ne peut <b>pas modifier une décision prise par un auditeur central</b>.</li>
+      <li>N’a pas accès à l’importation nationale, ni à la gestion des comptes sous-auditeurs ; statistiques <b>personnelles</b> uniquement.</li>
+      <li>Son nom figure sur les PV qu’il imprime (« L’Auditeur Délégué SDED »).</li>
+    </ul>
+  </div>
+
+  <div class="role" style="--c:#007aff">
+    <h3>Directeur de centre <span class="tag">Son centre</span></h3>
+    <div class="who">Responsable d’un centre régional — encadrement de l’équipe et suivi.</div>
+    <div class="cols">
+      <ul>
+        <li><b>Gestion de l’équipe</b> : créer les comptes des opérateurs L3 et M2, les modifier ou les désactiver.</li>
+        <li><b>Suivi d’activité</b> : connexions et documents déposés aujourd’hui ; clic sur un opérateur pour son <b>suivi détaillé</b>
+          (production par jour, heures de travail, présence, pièces remplacées, dossiers rejetés).</li>
+      </ul>
+      <ul>
+        <li><b>Dossiers étudiants</b> du centre en <b>consultation</b> (pièces et état d’avancement), sans modification.</li>
+        <li><b>Procès-verbal</b> du centre, <b>analytiques</b> par spécialité, <b>transferts</b> d’étudiants.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="role" style="--c:#248a3d">
+    <h3>Opérateur Licence (L3) et Opérateur Master (M2) <span class="tag">Son centre et son cycle</span></h3>
+    <div class="who">Agents de numérisation — chacun ne voit que les étudiants de son centre et de son cycle.</div>
+    <div class="cols">
+      <ul>
+        <li><b>Liste des étudiants</b> avec l’état de chaque dossier (rouge, gris, vert) et la décision d’audit.</li>
+        <li><b>Déposer les pièces</b> : photo ou scan (JPG, PNG, WEBP) ; les images sont <b>compressées automatiquement</b>.</li>
+        <li><b>Mode focus</b> : numérisation en série, dossier après dossier.</li>
+      </ul>
+      <ul>
+        <li><b>« À corriger »</b> : dossiers rejetés avec les motifs de l’audit → remplacer les pièces → renvoyer en audit.</li>
+        <li>Notes personnelles sur un étudiant ; <b>transfert</b> d’un étudiant vers un autre centre (clic droit).</li>
+        <li>Badge <b>🌍 Étranger</b> : l’étudiant doit fournir des pièces supplémentaires.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="pb">5. Tableau des permissions</h2>
+  <table class="matrix avoid">
+    <tr><th style="width:36%">Fonction</th><th>Admin</th><th>Auditeur central</th><th>Sous-auditeur</th><th>Directeur</th><th>Opérateur L3 / M2</th></tr>
+    <tr><td>Configurer la plateforme (centres, spécialités, pièces, motifs, années, colonnes Excel)</td><td class="y">✓</td><td class="n0">—</td><td class="n0">—</td><td class="n0">—</td><td class="n0">—</td></tr>
+    <tr><td>Créer et gérer des comptes</td><td class="y">✓ tous</td><td class="p">sous-auditeurs</td><td class="n0">—</td><td class="p">ses opérateurs</td><td class="n0">—</td></tr>
+    <tr><td>Importer la liste nationale / ajout complémentaire</td><td class="y">✓</td><td class="y">✓</td><td class="n0">—</td><td class="n0">—</td><td class="n0">—</td></tr>
+    <tr><td>Consulter les dossiers et les pièces</td><td class="y">✓</td><td class="y">✓</td><td class="p">périmètre</td><td class="p">son centre</td><td class="p">centre + cycle</td></tr>
+    <tr><td>Déposer ou remplacer des pièces</td><td class="y">✓</td><td class="n0">—</td><td class="n0">—</td><td class="n0">—</td><td class="p">sauf dossier validé</td></tr>
+    <tr><td>Valider ou rejeter un dossier</td><td class="y">✓</td><td class="y">✓</td><td class="p">périmètre</td><td class="n0">—</td><td class="n0">—</td></tr>
+    <tr><td>Corriger un dossier rejeté et le renvoyer en audit</td><td class="y">✓</td><td class="n0">—</td><td class="n0">—</td><td class="n0">—</td><td class="y">✓</td></tr>
+    <tr><td>Étudiants étrangers (marquage, pièces supplémentaires)</td><td class="y">✓</td><td class="y">✓</td><td class="p">périmètre</td><td class="n0">voit le badge</td><td class="n0">voit le badge</td></tr>
+    <tr><td>Procès-verbaux et bordereaux</td><td class="y">✓</td><td class="y">✓</td><td class="p">périmètre</td><td class="p">son centre</td><td class="n0">—</td></tr>
+    <tr><td>Statistiques</td><td class="y">✓</td><td class="y">perso + équipe</td><td class="p">personnelles</td><td class="p">son centre</td><td class="n0">—</td></tr>
+    <tr><td>Suivi détaillé de l’activité</td><td class="y">✓</td><td class="p">sous-auditeurs</td><td class="n0">—</td><td class="p">ses opérateurs</td><td class="n0">—</td></tr>
+    <tr><td>Transférer un étudiant vers un autre centre</td><td class="p">consultation</td><td class="y">✓</td><td class="p">périmètre</td><td class="p">son centre</td><td class="p">son centre</td></tr>
+    <tr><td>Notes personnelles sur un étudiant</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+  </table>
+  <p style="font-size:9pt;color:#555"><span class="y">✓</span> autorisé &nbsp; <span class="p">orange</span> autorisé avec limite &nbsp; <span class="n0">—</span> non autorisé</p>
+
+  <h2>6. Règles importantes à connaître</h2>
+  <div class="rule"><b>Dossier validé = dossier verrouillé.</b> Après validation par l’audit, le centre ne peut plus modifier ni remplacer ses pièces.</div>
+  <div class="rule"><b>Chacun ne voit que son périmètre.</b> Un centre ne voit que ses étudiants ; un opérateur L3 ne voit que la Licence, un opérateur M2 que le Master ; un sous-auditeur que ses centres assignés.</div>
+  <div class="rule"><b>Hiérarchie des décisions.</b> Un sous-auditeur ne peut pas revenir sur une décision prise par un auditeur central.</div>
+  <div class="rule"><b>Pièces en images uniquement</b> (JPG, PNG, WEBP), compressées automatiquement pour un affichage rapide.</div>
+  <div class="rule"><b>Étudiants étrangers.</b> Lorsqu’un étudiant est marqué étranger, des pièces supplémentaires deviennent obligatoires et son dossier est recalculé automatiquement.</div>
+  <div class="rule"><b>Archives scellées.</b> Une année clôturée ne peut plus être modifiée ; elle reste consultable à tout moment.</div>
+  <div class="rule"><b>Traçabilité.</b> Chaque action (dépôt, validation, rejet, transfert, connexion) est enregistrée avec son auteur et sa date.</div>
+
+  <div class="foot">Plateforme Motakharijin — Université de la Formation Continue (UFC) — SDED · Guide de présentation · Décembre 2026</div>
+</body>
+</html>

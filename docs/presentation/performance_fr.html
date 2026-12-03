@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Motakharijin — Performances de la plateforme</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #1d1d1f; font-size: 10.5pt; line-height: 1.45; margin: 0; }
+  .band { background: linear-gradient(135deg, #0b2a5b, #123a7a); color: #fff; border-radius: 10px; padding: 16px 20px; margin-bottom: 14px; }
+  .band .kicker { font-size: 8.5pt; letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
+  .band h1 { margin: 4px 0 2px; font-size: 20pt; }
+  .band p { margin: 0; opacity: .9; font-size: 10pt; }
+  .summary { border-left: 4px solid #007aff; background: #f2f6fd; padding: 10px 14px; border-radius: 6px; margin: 0 0 14px; font-size: 11pt; }
+  h2 { font-size: 13pt; margin: 16px 0 6px; color: #0b2a5b; border-bottom: 1px solid #d9d9df; padding-bottom: 3px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 4px; }
+  .tile { border: 1px solid #d9d9df; border-radius: 8px; padding: 9px 10px; background: #fff; }
+  .tile .v { font-size: 18pt; font-weight: 700; color: #0b2a5b; line-height: 1.1; }
+  .tile .l { font-size: 8.5pt; color: #555; margin-top: 3px; }
+  ul { margin: 4px 0 4px 18px; padding: 0; }
+  li { margin: 2px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 10pt; }
+  th, td { border-bottom: 1px solid #e2e2e7; padding: 5px 6px; text-align: left; vertical-align: top; }
+  th { background: #f2f2f5; font-size: 9pt; text-transform: uppercase; letter-spacing: .03em; color: #444; }
+  .bar { height: 9px; background: #e8e8ed; border-radius: 5px; overflow: hidden; margin-top: 4px; }
+  .bar span { display: block; height: 100%; background: #34c759; border-radius: 5px; }
+  .note { font-size: 9pt; color: #555; background: #fbf7ea; border: 1px solid #efe1b5; border-radius: 6px; padding: 8px 11px; margin-top: 12px; }
+  .foot { margin-top: 14px; font-size: 8.5pt; color: #777; border-top: 1px solid #e2e2e7; padding-top: 6px; }
+  .avoid { break-inside: avoid; }
+</style>
+</head>
+<body>
+  <div class="band">
+    <div class="kicker">Université de la Formation Continue — Plateforme Motakharijin (المتخرجين)</div>
+    <h1>Performances de la plateforme</h1>
+    <p>Capacité, rapidité, documents, stockage et sécurité — en bref et en chiffres</p>
+  </div>
+
+  <div class="summary">
+    La plateforme est dimensionnée pour <b>environ deux fois</b> le nombre d’utilisateurs prévu.
+    Un dossier s’ouvre en <b>moins d’un dixième de seconde</b>, les documents sont <b>compressés automatiquement</b>
+    et se chargent <b>à l’avance</b>, et le serveur dispose de <b>plusieurs années</b> d’espace de stockage.
+    Chaque mise à jour est précédée d’une <b>sauvegarde complète</b>.
+  </div>
+
+  <div class="grid">
+    <div class="tile"><div class="v">≈ 1 000</div><div class="l">personnes pouvant travailler en même temps</div></div>
+    <div class="tile"><div class="v">0,05 s</div><div class="l">pour ouvrir un dossier étudiant</div></div>
+    <div class="tile"><div class="v">÷ 10</div><div class="l">poids des photos de documents (compression automatique)</div></div>
+    <div class="tile"><div class="v">≈ 8 ans</div><div class="l">de documents d’avance sur le serveur</div></div>
+  </div>
+
+  <h2>1. Capacité — combien de personnes en même temps ?</h2>
+  <div class="avoid">
+    <ul>
+      <li>55 sites (54 centres + le rectorat) × 10 utilisateurs au maximum = <b>550 personnes</b> (pire cas prévu).</li>
+      <li>La plateforme peut supporter <b>environ 800 à 1 000 personnes qui travaillent en même temps</b>,
+        soit <b>près de 2 fois le pire cas prévu</b>.</li>
+      <li>Si un jour il en faut davantage, la capacité peut être <b>doublée sans changer de serveur</b>.</li>
+    </ul>
+    <table>
+      <tr><th>Situation</th><th style="width:22%">Utilisateurs</th><th style="width:40%">Occupation de la capacité</th></tr>
+      <tr><td>Pire cas prévu (tous les sites connectés)</td><td>550</td><td>≈ 55 %<div class="bar"><span style="width:55%"></span></div></td></tr>
+      <tr><td>Capacité confortable estimée</td><td>800 – 1 000</td><td>≈ 100 %<div class="bar"><span style="width:100%;background:#007aff"></span></div></td></tr>
+    </table>
+  </div>
+
+  <h2>2. Rapidité — est-ce que c’est rapide ?</h2>
+  <table class="avoid">
+    <tr><th>Action</th><th style="width:28%">Temps de réponse</th></tr>
+    <tr><td>Ouvrir un dossier étudiant</td><td><b>0,05 seconde</b></td></tr>
+    <tr><td>Afficher une liste de 30 étudiants parmi 17 500</td><td><b>0,07 seconde</b></td></tr>
+    <tr><td>Vérifier la session d’un utilisateur</td><td><b>0,02 seconde</b></td></tr>
+  </table>
+  <p>À titre de comparaison, un clignement d’œil dure environ <b>0,3 seconde</b> :
+    la plateforme répond <b>plusieurs fois plus vite qu’un clignement d’œil</b>.</p>
+
+  <h2>3. Les documents — légers et fluides</h2>
+  <ul class="avoid">
+    <li>Une photo prise au téléphone (3 à 5 Mo) est <b>réduite automatiquement à environ 0,5 Mo</b>,
+      soit <b>10 fois plus légère</b>, sans perte de lisibilité.</li>
+    <li>Un document déjà consulté <b>n’est plus retéléchargé</b> : il s’affiche instantanément.</li>
+    <li>Pendant que l’auditeur examine un dossier, <b>les dossiers suivants se préparent en arrière-plan</b> :
+      l’affichage est immédiat au clic.</li>
+  </ul>
+
+  <h2>4. Le serveur — est-il assez puissant ?</h2>
+  <ul class="avoid">
+    <li><b>20 processeurs</b> et <b>16 Go de mémoire</b>. Aujourd’hui, la plateforme n’utilise qu’environ
+      <b>2 % de la mémoire</b> du serveur (environ 350 Mo sur 16 Go).</li>
+    <li><b>Stockage : 434 Go libres</b>, soit <b>environ 8 ans</b> de documents au rythme d’une campagne nationale
+      (≈ 20 000 étudiants × 6 pièces par an).</li>
+  </ul>
+
+  <h2>5. Sécurité et fiabilité</h2>
+  <ul class="avoid">
+    <li>Accès uniquement en <b>HTTPS</b> (connexion chiffrée).</li>
+    <li>Comptes protégés contre les <b>tentatives de mot de passe répétées</b> ;
+      chaque centre ne voit que <b>ses propres étudiants</b>.</li>
+    <li>Les années archivées sont <b>scellées</b> : elles ne peuvent plus être modifiées.</li>
+    <li><b>Avant chaque mise à jour, une sauvegarde complète</b> (données et programme), avec un
+      <b>retour arrière possible en quelques secondes</b>.</li>
+  </ul>
+
+  <div class="note avoid">
+    <b>Méthode.</b> Les chiffres proviennent de <b>tests de charge réalisés sur une copie identique</b> de la plateforme
+    (mêmes données, 17 500 étudiants), avec une <b>marge de sécurité</b> appliquée pour tenir compte du serveur de production.
+    Nous recommandons un <b>test grandeur nature avec quelques centres</b> au début de la campagne pour confirmer
+    ces résultats en conditions réelles.
+  </div>
+
+  <div class="foot">Plateforme Motakharijin — Université de la Formation Continue (UFC) — SDED · Document de synthèse · Décembre 2026</div>
+</body>
+</html>

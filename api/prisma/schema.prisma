@@ -1,0 +1,512 @@
+// ============================================================================
+// MOTAKHARIJIN (المتخرجين) — PRODUCTION PRISMA SCHEMA
+// University of Continuing Education (UFC) - SDED / Centre de Calcul
+// ============================================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==========================================
+// 1. RBAC, CENTERS & USERS
+// ==========================================
+
+enum Role {
+  CENTRAL_ADMIN   // SDED Direction (Full config, analytics, exports)
+  CENTRAL_AUDITOR // SDED Audit Workstation (Verify/Validate/Reject GREEN files)
+  SUB_AUDITOR     // Restricted Sub-Auditor (Scoped to assigned center + level rules)
+  SUPER_OPERATOR  // Center Admin (Manages center operators, productivity tracking, read-only file deck)
+  CENTER_LICENCE  // Regional Center Staff (Scoped to centerId + L3 only)
+  CENTER_MASTER   // Regional Center Staff (Scoped to centerId + M2 only)
+}
+
+model Center {
+  id        Int       @id @default(autoincrement())
+  code      String    @unique // Official code or slug, e.g., "BEJAIA", "ALGER_EST"
+  nameAr    String    @unique // Exact match from SDED Excel 'centre': e.g., "مركز بجاية"
+  nameFr    String    // Exact match from SDED Excel 'Structure': e.g., "Béjaïa Centre"
+  level     DegreeLevel? // Optional degree level scope (L3 or M2, or null if multi-cycle)
+  isActive  Boolean   @default(true)
+
+  users         User[]
+  students      Student[]
+  imports       ImportBatch[]
+  auditLogs     AuditLog[]
+  auditorScopes AuditorScope[]
+  transfersFrom Transfer[]     @relation("TransfersFrom")
+  transfersTo   Transfer[]     @relation("TransfersTo")
+  activityLogs  ActivityLog[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  username     String    @unique
+  email        String?   @unique
+  passwordHash String    // Argon2id hash
+  fullName     String
+  role         Role
+  isActive     Boolean   @default(true)
+  mustChangePassword Boolean @default(true) @map("must_change_password")
+
+  // Null for CENTRAL_ADMIN / CENTRAL_AUDITOR / SUB_AUDITOR; Required for CENTER_* roles
+  centerId     Int?
+  center       Center?   @relation(fields: [centerId], references: [id], onDelete: Restrict)
+
+  uploadedDocs     StudentDocument[] @relation("UploadedByUser")
+  uploadedStudents Student[]         @relation("UploadedStudents")
+  importBatches    ImportBatch[]     @relation("UploadedImportBatches")
+  auditedFiles     Student[]         @relation("AuditedByUser")
+  auditLogs        AuditLog[]
+  auditorScopes    AuditorScope[]
+  studentComments  StudentComment[]
+  initiatedTransfers Transfer[] @relation("InitiatedTransfers")
+  approvedTransfers  Transfer[] @relation("ApprovedTransfers")
+  activityLogs       ActivityLog[]
+  itCredential       ItCredentialStore?
+
+  // Auditor Focus Mode hotkey preferences
+  hotkeyValidate String    @default("A")
+  hotkeyReject   String    @default("R")
+  hotkeySkip     String    @default("S")
+
+  lastLoginAt  DateTime?
+  lastActiveAt DateTime? @map("last_active_at")
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([centerId, role])
+}
+
+model AuditorScope {
+  id        Int         @id @default(autoincrement())
+  userId    Int
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  centerId  Int
+  center    Center      @relation(fields: [centerId], references: [id], onDelete: Cascade)
+  level     DegreeLevel // L3 or M2
+
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@unique([userId, centerId, level])
+  @@index([userId])
+  @@index([centerId, level])
+}
+
+// ==========================================
+// 2. ACADEMIC CAMPAIGN & DYNAMIC REQUIREMENTS
+// ==========================================
+
+enum YearStatus {
+  DRAFT
+  ACTIVE
+  CLOSED
+  ARCHIVED
+}
+
+enum DegreeLevel {
+  L3
+  M2
+}
+
+model AcademicYear {
+  id           Int           @id @default(autoincrement())
+  label        String        @unique // e.g., "2026-2027"
+  isCurrent    Boolean       @default(false)
+  status       YearStatus    @default(ACTIVE)
+  archivedAt   DateTime?
+
+  students     Student[]
+  requirements Requirement[]
+  imports      ImportBatch[]
+
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model DocumentType {
+  id               Int                          @id @default(autoincrement())
+  code             String                       @unique // e.g., "BAC_DIPLOMA", "TRANSCRIPT_L1"
+  nameFr           String                       // e.g., "Diplôme du Baccalauréat"
+  nameAr           String                       // e.g., "شهادة البكالوريا"
+  displayOrder     Int                          @default(0) // Controls tab order in the PDF Workstation
+  isMandatoryForL3 Boolean                      @default(true)
+  isMandatoryForM2 Boolean                      @default(true)
+  isActive         Boolean                      @default(true)
+  isForeignOnly    Boolean                      @default(false) // Required only for foreign students
+
+  requirements     Requirement[]
+  documents        StudentDocument[]
+  exceptions       DocumentSpecialtyException[]
+
+  createdAt        DateTime                     @default(now())
+  updatedAt        DateTime                     @updatedAt
+}
+
+model DocumentSpecialtyException {
+  id             Int          @id @default(autoincrement())
+  documentTypeId Int
+  documentType   DocumentType @relation(fields: [documentTypeId], references: [id], onDelete: Cascade)
+  specialtyId    Int
+  specialty      Specialty    @relation(fields: [specialtyId], references: [id], onDelete: Cascade)
+  isMandatory    Boolean      @default(true) // true = forced required, false = forced optional/exempted
+
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@unique([documentTypeId, specialtyId])
+  @@index([documentTypeId])
+  @@index([specialtyId])
+}
+
+model Requirement {
+  id             Int          @id @default(autoincrement())
+  academicYearId Int
+  academicYear   AcademicYear @relation(fields: [academicYearId], references: [id], onDelete: Cascade)
+
+  level          DegreeLevel  // L3 or M2
+  // Uses "ALL" instead of NULL so PostgreSQL enforces the @@unique constraint reliably
+  specialty      String       @default("ALL") 
+
+  documentTypeId Int
+  documentType   DocumentType @relation(fields: [documentTypeId], references: [id], onDelete: Restrict)
+
+  // true = Mandatory to turn GREEN; false = Optional ("dans la mesure du possible")
+  isRequired     Boolean      @default(true)
+
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@unique([academicYearId, level, specialty, documentTypeId])
+  @@index([academicYearId, level, specialty])
+}
+
+// ==========================================
+// 3. GRADUATING STUDENTS & 3-TIER BAC TRIAGE
+// ==========================================
+
+enum BacMethod {
+  PROGRES // Situation 1: Bac >= 2008 (Auto-verified via PROGRES)
+  ONEC    // Situation 2: 1992 <= Bac <= 2007 (Matched in ONEC Excel archive)
+  VISUAL  // Situation 3: Bac < 1992 or missing from ONEC (Requires Office du Bac stamp)
+}
+
+enum BacStatus {
+  PENDING
+  VERIFIED
+  MANUAL_REVIEW
+  REJECTED
+}
+
+enum CompletenessStatus {
+  RED   // 0 mandatory documents uploaded
+  GREY  // Partially uploaded (1 .. N-1 mandatory documents)
+  GREEN // 100% of mandatory documents uploaded
+}
+
+enum ValidationStatus {
+  NOT_READY         // Default while RED or GREY (Validation button locked)
+  PENDING_AUDIT     // Automatically set when student reaches GREEN (Enters SDED Queue)
+  VALIDATED         // Approved by Central Auditor in Dely Ibrahim
+  REJECTED          // Rejected by Central Auditor (Requires center replacement)
+  REVISION_REQUIRED // Center re-uploaded after rejection; ready for re-audit
+}
+
+model Student {
+  id                 Int                @id @default(autoincrement())
+  
+  // Official SDED Identifiers (from المتخرجون سنة2026-2027.xlsx)
+  matricule          String             // Column: 'matricul' (e.g., "2000301058")
+  nin                String?            // Column: ' NIN' (Cleaned of leading/trailing dashes)
+  matBac             String             // Column: 'Mat. BAC' (e.g., "301058")
+  bacYear            Int                // Column: 'Année du bac' (e.g., 2000)
+
+  // Bilingual Identity & Academic Placement
+  lastNameFr         String             // Column: 'Nom'
+  firstNameFr        String             // Column: 'Prénom'
+  lastNameAr         String             // Column: 'اللقب'
+  firstNameAr        String             // Column: 'الإسم'
+  dob                DateTime?          // Column: 'Date de naiss.'
+  level              DegreeLevel        // Column: 'Code niveau' (L3 or M2)
+  specialty          String             // Column: 'specialité' (e.g., "Droit des affaires")
+  domainAr           String?            // Column: 'الفرع' (e.g., "حقوق و علوم سياسية")
+  isForeign          Boolean            @default(false) // Foreign (non-Algerian) student: foreign-only documents become mandatory
+
+  // Relations
+  academicYearId     Int
+  academicYear       AcademicYear       @relation(fields: [academicYearId], references: [id], onDelete: Restrict)
+  centerId           Int
+  center             Center             @relation(fields: [centerId], references: [id], onDelete: Restrict)
+  uploadedById       Int?
+  uploadedBy         User?              @relation("UploadedStudents", fields: [uploadedById], references: [id], onDelete: SetNull)
+  importBatchId      String?
+  importBatch        ImportBatch?       @relation(fields: [importBatchId], references: [id], onDelete: SetNull)
+
+  // 3-Tier Baccalaureate Triage State
+  bacMethod          BacMethod
+  bacStatus          BacStatus          @default(PENDING)
+
+  // Cached Completeness & Central Audit State Machine
+  completenessStatus CompletenessStatus @default(RED)
+  validationStatus   ValidationStatus   @default(NOT_READY)
+  
+  // Audit Decision Metadata
+  rejectionReason    String?            // Selected motif from RejectionReason
+  rejectionComment   String?            // Optional auditor note
+  auditedById        Int?
+  auditedBy          User?              @relation("AuditedByUser", fields: [auditedById], references: [id], onDelete: SetNull)
+  auditedAt          DateTime?
+  lastAuditedByRole  Role?              // Role of the auditor who made the last decision (Hierarchical Locking)
+  lastAuditedByRoleId Role?             // Semantic alias for hierarchical locking compliance
+
+  // Optimistic Concurrency Control (Prevents 2 auditors overwriting each other)
+  version            Int                @default(1)
+
+  documents          StudentDocument[]
+  comments           StudentComment[]
+  transfers          Transfer[]
+
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  // A student matricule is unique per academic year and degree level
+  @@unique([matricule, academicYearId, level])
+  // High-speed indexes for Regional Dashboards & Central SDED Audit Queue
+  @@index([academicYearId, centerId, level, completenessStatus])
+  @@index([academicYearId, validationStatus, centerId])
+  @@index([matBac, bacYear])
+  @@index([lastNameFr, firstNameFr])
+  @@index([academicYearId, isForeign])
+}
+
+// ==========================================
+// 4. DIGITIZED DOCUMENTS (MinIO S3 Storage)
+// ==========================================
+
+model StudentDocument {
+  id               String       @id @default(uuid())
+  studentId        Int
+  student          Student      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  documentTypeId   Int
+  documentType     DocumentType @relation(fields: [documentTypeId], references: [id], onDelete: Restrict)
+
+  // MinIO Object Metadata
+  storagePath      String       @unique // e.g., "2026-2027/BEJAIA/M2/2000301058/BAC_DIPLOMA_v1_uuid.pdf"
+  originalFilename String
+  mimeType         String       @default("application/pdf")
+  sizeBytes        Int
+  sha256           String       // Cryptographic integrity hash
+
+  // Versioning (keeps audit trail when a rejected PDF is replaced)
+  version          Int          @default(1)
+  isCurrent        Boolean      @default(true)
+
+  uploadedById     Int
+  uploadedBy       User         @relation("UploadedByUser", fields: [uploadedById], references: [id], onDelete: Restrict)
+  uploadedAt       DateTime     @default(now())
+
+  @@index([studentId, documentTypeId, isCurrent])
+}
+
+// ==========================================
+// 5. ONEC ARCHIVE & AUDIT INFRASTRUCTURE
+// ==========================================
+
+model OnecArchive {
+  id        Int       @id @default(autoincrement())
+  matBac    String    // Baccalaureate Matricule
+  bacYear   Int       // 1992 .. 2008
+  lastName  String
+  firstName String
+  dob       DateTime?
+
+  @@unique([matBac, bacYear])
+  @@index([matBac, bacYear])
+}
+
+model RejectionReason {
+  id           Int     @id @default(autoincrement())
+  code         String  @unique // e.g., "ILLEGIBLE", "WRONG_DOC", "MISSING_STAMP"
+  labelFr      String  // e.g., "Document illisible"
+  labelAr      String  // e.g., "وثيقة غير مقروءة"
+  displayOrder Int     @default(0)
+  isActive     Boolean @default(true)
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  userId     Int?
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  centerId   Int?
+  center     Center?  @relation(fields: [centerId], references: [id], onDelete: SetNull)
+
+  action     String   // e.g., "COHORT_IMPORTED", "DOCUMENT_UPLOADED", "DOSSIER_VALIDATED", "DOSSIER_REJECTED"
+  entityType String   // e.g., "Student", "StudentDocument", "Requirement"
+  entityId   String
+  ipAddress  String?
+  metadata   Json?    // Stores { before: {...}, after: {...}, reason: "..." }
+  createdAt  DateTime @default(now())
+
+  @@index([entityType, entityId])
+  @@index([centerId, createdAt])
+  @@index([createdAt])
+}
+// ==========================================
+// 1. RBAC, CENTERS, SPECIALTIES & USERS
+// ==========================================
+
+model Specialty {
+  id           Int                          @id @default(autoincrement())
+  code         String                       @unique // e.g., "DROIT_AFFAIRES"
+  nameFr       String                       // e.g., "Droit des affaires"
+  nameAr       String                       // e.g., "قانون الأعمال"
+  level        DegreeLevel                  // L3 or M2
+  domainAr     String                       // e.g., "حقوق و علوم سياسية"
+  isActive     Boolean                      @default(true)
+
+  exceptions   DocumentSpecialtyException[]
+
+  createdAt    DateTime                     @default(now())
+  updatedAt    DateTime                     @updatedAt
+
+  @@index([level, isActive])
+}
+
+// ==========================================
+// 4. CONTEXTUAL STUDENT COMMENTS & REMINDERS
+// ==========================================
+
+model StudentComment {
+  id        Int      @id @default(autoincrement())
+  content   String
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  studentId Int
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, studentId])
+  @@index([userId])
+  @@index([studentId])
+}
+
+// ==========================================
+// 6. COHORT IMPORT BATCHES (Data Inheritance Archive)
+// ==========================================
+
+model ImportBatch {
+  id             String       @id @default(uuid())
+  centerId       Int?
+  center         Center?      @relation(fields: [centerId], references: [id], onDelete: Cascade)
+  academicYearId Int
+  academicYear   AcademicYear @relation(fields: [academicYearId], references: [id], onDelete: Restrict)
+  level          DegreeLevel?
+  filename       String
+  totalRows      Int          @default(0)
+  importedCount  Int          @default(0)
+  updatedCount   Int          @default(0)
+  skippedCount   Int          @default(0)
+  uploadedById   Int?
+  uploadedBy     User?        @relation("UploadedImportBatches", fields: [uploadedById], references: [id], onDelete: SetNull)
+  students       Student[]
+
+  createdAt      DateTime     @default(now())
+
+  @@index([centerId, academicYearId])
+  @@index([createdAt])
+}
+
+// ==========================================
+// 7. DYNAMIC EXCEL COLUMN MAPPING
+// ==========================================
+
+model ExcelColumnMapping {
+  id          Int      @id @default(autoincrement())
+  dbField     String   @unique // The strict internal field name, e.g., 'matricule', 'nin', 'bacYear', 'firstNameFr'.
+  excelHeader String   // The string the backend parser will look for in the uploaded .xlsx file, e.g., 'matricul', 'NIN'.
+  isRequired  Boolean  @default(true)
+  labelFr     String   // UI label for the center dashboard pills.
+  labelAr     String   // Arabic UI label.
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isRequired])
+}
+// ==========================================
+// 8. STUDENT TRANSFERS (MAKER-CHECKER LEDGER)
+// ==========================================
+
+enum TransferStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Transfer {
+  id            Int            @id @default(autoincrement())
+  studentId     Int
+  student       Student        @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  fromCenterId  Int
+  fromCenter    Center         @relation("TransfersFrom", fields: [fromCenterId], references: [id], onDelete: Restrict)
+  toCenterId    Int
+  toCenter      Center         @relation("TransfersTo", fields: [toCenterId], references: [id], onDelete: Restrict)
+  initiatedById Int
+  initiatedBy   User           @relation("InitiatedTransfers", fields: [initiatedById], references: [id], onDelete: Restrict)
+  approvedById  Int?
+  approvedBy    User?          @relation("ApprovedTransfers", fields: [approvedById], references: [id], onDelete: SetNull)
+  status        TransferStatus @default(PENDING)
+  reason        String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  @@index([studentId])
+  @@index([fromCenterId])
+  @@index([toCenterId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+// ==========================================
+// 9. OPERATOR PRODUCTIVITY & ACTIVITY TRACKING
+// ==========================================
+
+enum ActivityAction {
+  LOGIN
+  LOGOUT
+  UPLOAD_DOCUMENT
+}
+
+model ActivityLog {
+  id        Int            @id @default(autoincrement())
+  userId    Int
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  centerId  Int
+  center    Center         @relation(fields: [centerId], references: [id], onDelete: Cascade)
+  action    ActivityAction
+  metadata  Json?
+  createdAt DateTime       @default(now())
+
+  @@index([centerId, action])
+  @@index([userId, action])
+  @@index([createdAt])
+}
+
+
+model ItCredentialStore {
+  id            String   @id @default(uuid())
+  userId        Int      @unique @map("user_id")
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  clearPassword String   @map("clear_password")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  @@map("it_credential_stores")
+}

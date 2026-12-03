@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>منصة المتخرجين — دليل المنصة</title>
+<style>
+  @page { size: A4; margin: 15mm 14mm 15mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; color: #1d1d1f; font-size: 10.5pt; line-height: 1.6; margin: 0; text-align: right; }
+  .band { background: linear-gradient(135deg, #0b2a5b, #123a7a); color: #fff; border-radius: 10px; padding: 16px 20px; margin-bottom: 12px; }
+  .band .kicker { font-size: 9pt; opacity: .85; }
+  .band h1 { margin: 4px 0 2px; font-size: 21pt; }
+  .band p { margin: 0; opacity: .9; }
+  h2 { font-size: 13.5pt; margin: 16px 0 6px; color: #0b2a5b; border-bottom: 1px solid #d9d9df; padding-bottom: 3px; }
+  h3 { font-size: 12pt; margin: 0 0 4px; }
+  p { margin: 4px 0; }
+  ul { margin: 3px 18px 3px 0; padding: 0; }
+  li { margin: 2px 0; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 8px 0; }
+  .step { border: 1px solid #d9d9df; border-radius: 8px; padding: 8px 9px; background: #fff; }
+  .step .n { display: inline-block; width: 21px; height: 21px; border-radius: 50%; background: #007aff; color: #fff; text-align: center; font-weight: 700; font-size: 9pt; line-height: 21px; margin-left: 5px; }
+  .step div { font-size: 9.5pt; color: #444; margin-top: 3px; }
+  .dots span { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin: 0 8px 0 3px; vertical-align: middle; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 9.8pt; }
+  th, td { border-bottom: 1px solid #e2e2e7; padding: 4px 6px; text-align: right; vertical-align: top; }
+  th { background: #f2f2f5; font-size: 9pt; color: #444; }
+  .matrix td, .matrix th { text-align: center; }
+  .matrix td:first-child, .matrix th:first-child { text-align: right; }
+  .y { color: #248a3d; font-weight: 700; }
+  .p { color: #b25000; font-weight: 700; }
+  .n0 { color: #aaa; }
+  .role { border: 1px solid #d9d9df; border-right: 5px solid var(--c); border-radius: 8px; padding: 9px 12px; margin: 8px 0; break-inside: avoid; background: #fff; }
+  .role .who { font-size: 9.5pt; color: #555; margin-bottom: 4px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tag { display: inline-block; font-size: 8.5pt; font-weight: 700; padding: 1px 8px; border-radius: 10px; background: #eef3fd; color: #0b2a5b; margin-right: 6px; vertical-align: middle; }
+  .rule { background: #f2f6fd; border-radius: 6px; padding: 7px 11px; margin: 5px 0; break-inside: avoid; }
+  .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+  .foot { margin-top: 12px; font-size: 9pt; color: #777; border-top: 1px solid #e2e2e7; padding-top: 6px; }
+  .pb { break-before: page; }
+  .avoid { break-inside: avoid; }
+</style>
+</head>
+<body>
+  <div class="band">
+    <div class="kicker">جامعة التكوين المتواصل — المديرية الفرعية للتعليم والشهادات (SDED)</div>
+    <h1>منصة المتخرجين <span class="ltr">(Motakharijin)</span></h1>
+    <p>دليل تعريفي: دور المنصة، الأدوار، وما يمكن لكل مستخدم القيام به</p>
+  </div>
+
+  <h2>1. ما هو دور المنصة؟</h2>
+  <p>تتولى منصة المتخرجين رقمنة ومراقبة <b>ملفات الطلبة المتخرجين</b> (الليسانس <b class="ltr">L3</b> والماستر <b class="ltr">M2</b>)
+    في <b>54 مركزاً جهوياً</b>. تقوم المراكز بإيداع الوثائق الثبوتية (شهادة البكالوريا، كشوف النقاط، شهادة الليسانس…)،
+    ثم تقوم <b>الإدارة المركزية (SDED)</b> بتدقيقها والمصادقة على كل ملف أو رفضه، ثم إعداد <b>محاضر المداولات الرسمية</b>.
+    يتم كل ذلك عبر الإنترنت، <b>باللغتين العربية والفرنسية</b>، مع سجل كامل لكل عملية.</p>
+
+  <h2>2. مسار الملف</h2>
+  <div class="steps avoid">
+    <div class="step"><span class="n">1</span><b>استيراد القائمة</b><div>تستورد المديرية ملف Excel الوطني لمتخرجي السنة، ويُوجَّه كل طالب تلقائياً إلى مركزه.</div></div>
+    <div class="step"><span class="n">2</span><b>الرقمنة</b><div>يقوم مشغلو المركز بتصوير أو مسح الوثائق المطلوبة وإيداعها في ملف الطالب.</div></div>
+    <div class="step"><span class="n">3</span><b>ملف مكتمل</b><div>عند إيداع كل الوثائق الإلزامية، ينتقل الملف تلقائياً إلى حالة «في انتظار التدقيق».</div></div>
+    <div class="step"><span class="n">4</span><b>التدقيق</b><div>يفحص المدقق الوثائق ثم <b>يصادق</b> على الملف أو <b>يرفضه</b> مع تحديد الأسباب.</div></div>
+    <div class="step"><span class="n">5</span><b>التصحيح</b><div>في حال الرفض، يطّلع المركز على الأسباب، ويستبدل الوثائق المعنية، ثم يعيد الملف إلى التدقيق.</div></div>
+    <div class="step"><span class="n">6</span><b>المحضر والأرشيف</b><div>تُدرج الملفات المصادق عليها في المحضر الرسمي. وفي نهاية السنة تُؤرشف الحملة وتُختم نهائياً.</div></div>
+  </div>
+  <p class="dots">حالة الملف: <span style="background:#ff3b30"></span>غير مكتمل (لا توجد وثائق)
+    <span style="background:#9a9aa1"></span>جزئي <span style="background:#34c759"></span>مكتمل —
+    قرار التدقيق: غير جاهز ← في الانتظار ← <b>مصادق عليه</b> أو <b>مرفوض</b> (← مُصحَّح ← تدقيق جديد).</p>
+
+  <h2>3. الأدوار الستة باختصار</h2>
+  <table class="avoid">
+    <tr><th style="width:24%">الدور</th><th style="width:26%">من؟</th><th style="width:20%">النطاق</th><th>المهمة الرئيسية</th></tr>
+    <tr><td><b>المسؤول المركزي</b></td><td>مديرية SDED / مركز الحساب</td><td>وطني</td><td>يضبط إعدادات المنصة كاملة ويسيّر الحسابات</td></tr>
+    <tr><td><b>المدقق المركزي</b></td><td>فريق التدقيق بالمديرية</td><td>وطني</td><td>يدقق الملفات، يستورد القوائم، يعدّ المحاضر، ويؤطر المدققين الفرعيين</td></tr>
+    <tr><td><b>المدقق الفرعي</b></td><td>مدقق منتدب</td><td>المراكز والأطوار المسندة إليه</td><td>يدقق ملفات نطاقه</td></tr>
+    <tr><td><b>مدير المركز</b></td><td>مسؤول مركز جهوي</td><td>مركزه</td><td>يسيّر فريقه ويتابع التقدم والإنتاجية</td></tr>
+    <tr><td><b>مشغل الليسانس <span class="ltr">(L3)</span></b></td><td>عون بالمركز</td><td>مركزه، طور الليسانس</td><td>يرقمن ملفات الليسانس</td></tr>
+    <tr><td><b>مشغل الماستر <span class="ltr">(M2)</span></b></td><td>عون بالمركز</td><td>مركزه، طور الماستر</td><td>يرقمن ملفات الماستر</td></tr>
+  </table>
+
+  <h2 class="pb">4. ما يمكن لكل دور القيام به — وكيف</h2>
+
+  <div class="role" style="--c:#d70015">
+    <h3>المسؤول المركزي <span class="tag">وطني</span></h3>
+    <div class="who">مديرية SDED — صلاحية كاملة على الإعدادات.</div>
+    <div class="cols">
+      <ul>
+        <li><b>المستخدمون والأدوار</b>: إنشاء الحسابات وتعديلها وتعطيلها، والاطلاع على سجل نشاط كل مستخدم.</li>
+        <li><b>دليل التخصصات</b> و<b>أسباب الرفض</b> التي يستعملها المدققون.</li>
+        <li><b>قواعد الوثائق</b>: الوثائق الإلزامية في الليسانس والماستر، والاستثناءات حسب التخصص.</li>
+        <li><b>المراكز الجهوية</b>: إنشاء مركز أو تعديله أو تفعيله أو تعطيله.</li>
+      </ul>
+      <ul>
+        <li><b>السنوات والأرشيف</b>: إغلاق السنة الجامعية وفتح السنة الموالية (تصبح السنة المغلقة للقراءة فقط).</li>
+        <li><b>إعدادات الاستيراد</b>: أسماء أعمدة ملف Excel الوطني.</li>
+        <li><b>الطلبة الأجانب</b>: تحديد الطلبة الأجانب والوثائق الإضافية المطلوبة منهم.</li>
+        <li>الوصول إلى فضاء التدقيق والمحاضر والإحصائيات الوطنية.</li>
+      </ul>
+    </div>
+    <p><b>كيف:</b> عبر القائمة الجانبية لـ«لوحة الإدارة المركزية»؛ كل عنصر يفتح صفحة التسيير الخاصة به.</p>
+  </div>
+
+  <div class="role" style="--c:#b25000">
+    <h3>المدقق المركزي <span class="tag">وطني</span></h3>
+    <div class="who">فريق التدقيق بالمديرية — مراقبة مطابقة ملفات جميع المراكز.</div>
+    <div class="cols">
+      <ul>
+        <li><b>قائمة الطلبة</b>: قائمة مختصرة على جانب، وعلى الجانب الآخر الملف و<b>جميع الوثائق معروضة دفعة واحدة</b>.</li>
+        <li><b>قرار سريع</b>: خانة ✓ للمصادقة، وخانة ✕ للرفض مع تحديد الأسباب.</li>
+        <li><b>وضع التركيز</b>: تدقيق متسلسل باختصارات لوحة المفاتيح (مصادقة / رفض / تخطي).</li>
+        <li><b>النقر بالزر الأيمن</b> على الطالب: تفاصيل التدقيق (من، متى، الأسباب)، ملاحظة شخصية، تحويل.</li>
+      </ul>
+      <ul>
+        <li><b>الاستيراد الوطني</b> لقائمة السنة، و<b>الإضافة التكميلية</b> للطلبة المنسيين (دون تكرار).</li>
+        <li><b>المحاضر</b>: المصادق عليها، المرفوضة (مع الأسباب)، قيد الانتظار، غير الجاهزة — حسب الاختيار.</li>
+        <li><b>المدققون الفرعيون</b>: إنشاء الحسابات، تحديد النطاقات، و<b>متابعة مفصلة</b> لنشاطهم.</li>
+        <li><b>الإحصائيات</b> الشخصية والجماعية؛ الطلبة الأجانب؛ التحويلات.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="role" style="--c:#5856d6">
+    <h3>المدقق الفرعي <span class="tag">النطاق المسند</span></h3>
+    <div class="who">مدقق منتدب — محصور في المراكز والأطوار (<span class="ltr">L3 / M2</span>) التي أسندها إليه المدقق المركزي.</div>
+    <ul>
+      <li>نفس أدوات التدقيق المتاحة للمدقق المركزي (القائمة، القرارات، وضع التركيز، المحاضر، الطلبة الأجانب، التحويلات)،
+        <b>داخل نطاقه فقط</b>.</li>
+      <li><b>لا يمكنه تعديل قرار اتخذه مدقق مركزي</b>.</li>
+      <li>لا يملك صلاحية الاستيراد الوطني ولا تسيير حسابات المدققين الفرعيين؛ إحصائياته <b>شخصية</b> فقط.</li>
+      <li>يظهر اسمه على المحاضر التي يطبعها («المدقق المنتدب SDED»).</li>
+    </ul>
+  </div>
+
+  <div class="role" style="--c:#007aff">
+    <h3>مدير المركز <span class="tag">مركزه</span></h3>
+    <div class="who">مسؤول مركز جهوي — تأطير الفريق والمتابعة.</div>
+    <div class="cols">
+      <ul>
+        <li><b>تسيير الفريق</b>: إنشاء حسابات مشغلي الليسانس والماستر، تعديلها أو تعطيلها.</li>
+        <li><b>متابعة النشاط</b>: الدخول والوثائق المودعة اليوم؛ النقر على مشغل لعرض <b>متابعته المفصلة</b>
+          (الإنتاج اليومي، ساعات العمل، الحضور، الوثائق المستبدلة، الملفات المرفوضة).</li>
+      </ul>
+      <ul>
+        <li><b>ملفات طلبة المركز</b> <b>للاطلاع فقط</b> (الوثائق وحالة التقدم) دون تعديل.</li>
+        <li><b>محضر</b> المركز، <b>إحصائيات</b> حسب التخصص، و<b>تحويلات</b> الطلبة.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="role" style="--c:#248a3d">
+    <h3>مشغل الليسانس <span class="ltr">(L3)</span> ومشغل الماستر <span class="ltr">(M2)</span> <span class="tag">مركزه وطوره</span></h3>
+    <div class="who">أعوان الرقمنة — كل مشغل يرى فقط طلبة مركزه وطوره.</div>
+    <div class="cols">
+      <ul>
+        <li><b>قائمة الطلبة</b> مع حالة كل ملف (أحمر، رمادي، أخضر) وقرار التدقيق.</li>
+        <li><b>إيداع الوثائق</b>: صورة أو مسح ضوئي (<span class="ltr">JPG, PNG, WEBP</span>)؛ تُضغط الصور <b>تلقائياً</b>.</li>
+        <li><b>وضع التركيز</b>: رقمنة متسلسلة ملفاً بعد ملف.</li>
+      </ul>
+      <ul>
+        <li><b>«للتصحيح»</b>: الملفات المرفوضة مع أسباب التدقيق ← استبدال الوثائق ← إعادة الإرسال إلى التدقيق.</li>
+        <li>ملاحظات شخصية على الطالب؛ <b>تحويل</b> طالب إلى مركز آخر (النقر بالزر الأيمن).</li>
+        <li>شارة <b>🌍 أجنبي</b>: يجب على الطالب تقديم وثائق إضافية.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="pb">5. جدول الصلاحيات</h2>
+  <table class="matrix avoid">
+    <tr><th style="width:36%">الوظيفة</th><th>المسؤول المركزي</th><th>المدقق المركزي</th><th>المدقق الفرعي</th><th>مدير المركز</th><th>مشغل <span class="ltr">L3 / M2</span></th></tr>
+    <tr><td>ضبط إعدادات المنصة (المراكز، التخصصات، الوثائق، الأسباب، السنوات، أعمدة Excel)</td><td class="y">✓</td><td class="n0">—</td><td class="n0">—</td><td class="n0">—</td><td class="n0">—</td></tr>
+    <tr><td>إنشاء الحسابات وتسييرها</td><td class="y">✓ الكل</td><td class="p">المدققون الفرعيون</td><td class="n0">—</td><td class="p">مشغلو مركزه</td><td class="n0">—</td></tr>
+    <tr><td>استيراد القائمة الوطنية / الإضافة التكميلية</td><td class="y">✓</td><td class="y">✓</td><td class="n0">—</td><td class="n0">—</td><td class="n0">—</td></tr>
+    <tr><td>الاطلاع على الملفات والوثائق</td><td class="y">✓</td><td class="y">✓</td><td class="p">نطاقه</td><td class="p">مركزه</td><td class="p">مركزه وطوره</td></tr>
+    <tr><td>إيداع الوثائق أو استبدالها</td><td class="y">✓</td><td class="n0">—</td><td class="n0">—</td><td class="n0">—</td><td class="p">إلا الملف المصادق عليه</td></tr>
+    <tr><td>المصادقة على الملف أو رفضه</td><td class="y">✓</td><td class="y">✓</td><td class="p">نطاقه</td><td class="n0">—</td><td class="n0">—</td></tr>
+    <tr><td>تصحيح ملف مرفوض وإعادته إلى التدقيق</td><td class="y">✓</td><td class="n0">—</td><td class="n0">—</td><td class="n0">—</td><td class="y">✓</td></tr>
+    <tr><td>الطلبة الأجانب (التصنيف والوثائق الإضافية)</td><td class="y">✓</td><td class="y">✓</td><td class="p">نطاقه</td><td class="n0">يرى الشارة</td><td class="n0">يرى الشارة</td></tr>
+    <tr><td>المحاضر والكشوف</td><td class="y">✓</td><td class="y">✓</td><td class="p">نطاقه</td><td class="p">مركزه</td><td class="n0">—</td></tr>
+    <tr><td>الإحصائيات</td><td class="y">✓</td><td class="y">شخصية + جماعية</td><td class="p">شخصية</td><td class="p">مركزه</td><td class="n0">—</td></tr>
+    <tr><td>المتابعة المفصلة للنشاط</td><td class="y">✓</td><td class="p">المدققون الفرعيون</td><td class="n0">—</td><td class="p">مشغلو مركزه</td><td class="n0">—</td></tr>
+    <tr><td>تحويل طالب إلى مركز آخر</td><td class="p">اطلاع</td><td class="y">✓</td><td class="p">نطاقه</td><td class="p">مركزه</td><td class="p">مركزه</td></tr>
+    <tr><td>ملاحظات شخصية على الطالب</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+  </table>
+  <p style="font-size:9.5pt;color:#555"><span class="y">✓</span> مسموح &nbsp; <span class="p">برتقالي</span> مسموح بحدود &nbsp; <span class="n0">—</span> غير مسموح</p>
+
+  <h2>6. قواعد مهمة</h2>
+  <div class="rule"><b>الملف المصادق عليه ملف مقفل.</b> بعد مصادقة التدقيق، لا يمكن للمركز تعديل وثائقه أو استبدالها.</div>
+  <div class="rule"><b>كل مستخدم يرى نطاقه فقط.</b> المركز يرى طلبته فقط؛ مشغل الليسانس يرى الليسانس فقط، ومشغل الماستر يرى الماستر فقط؛ والمدقق الفرعي يرى المراكز المسندة إليه فقط.</div>
+  <div class="rule"><b>تسلسل القرارات.</b> لا يمكن للمدقق الفرعي التراجع عن قرار اتخذه مدقق مركزي.</div>
+  <div class="rule"><b>الوثائق صور فقط</b> (<span class="ltr">JPG, PNG, WEBP</span>)، تُضغط تلقائياً لعرض سريع.</div>
+  <div class="rule"><b>الطلبة الأجانب.</b> عند تصنيف طالب كأجنبي، تصبح وثائق إضافية إلزامية ويُعاد حساب حالة ملفه تلقائياً.</div>
+  <div class="rule"><b>الأرشيف المختوم.</b> لا يمكن تعديل سنة مغلقة، لكنها تبقى متاحة للاطلاع في أي وقت.</div>
+  <div class="rule"><b>التتبع.</b> تُسجَّل كل عملية (إيداع، مصادقة، رفض، تحويل، دخول) مع صاحبها وتاريخها.</div>
+
+  <div class="foot">منصة المتخرجين — جامعة التكوين المتواصل — المديرية الفرعية للتعليم والشهادات · دليل تعريفي · ديسمبر 2026</div>
+</body>
+</html>

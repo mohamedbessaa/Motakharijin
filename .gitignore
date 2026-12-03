@@ -1,0 +1,15 @@
+# Sensitive / internal documentation (kept local only)
+docs/security/
+docs/DEPLOYMENT_CHANGES_*.md
+
+# Local screenshots / scratch files
+script delete year.png
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# OS / Editor
+.DS_Store
+Thumbs.db

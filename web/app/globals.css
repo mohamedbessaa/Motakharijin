@@ -1,0 +1,549 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *, .dark, .dark *));
+
+html {
+  /* Scales the entire Tailwind UI by 6% to replicate a 106% browser zoom */
+  font-size: 106%;
+}
+
+@layer base {
+  /* Prevent browser autofill from painting opaque colored rectangles over input fields */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover, 
+  input:-webkit-autofill:focus, 
+  input:-webkit-autofill:active {
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: #0F172A !important;
+    transition: background-color 5000000s ease-in-out 0s;
+    box-shadow: inset 0 0 20px 20px transparent !important;
+  }
+
+  .dark input:-webkit-autofill,
+  .dark input:-webkit-autofill:hover, 
+  .dark input:-webkit-autofill:focus, 
+  .dark input:-webkit-autofill:active {
+    -webkit-text-fill-color: #ffffff !important;
+    caret-color: #ffffff !important;
+  }
+
+  :root {
+    --ios-bg: #F8FAFC;
+    --ios-card: #FFFFFF;
+    --ios-card-elevated: #FFFFFF;
+    --ios-border: #E2E8F0;
+    --ios-text: #0F172A;
+    --ios-text-secondary: #64748B;
+    --ios-text-tertiary: #94A3B8;
+    --ios-blue: #007AFF;
+    --ios-green: #34C759;
+    --ios-amber: #FF9500;
+    --ios-red: #FF3B30;
+    --ios-purple: #AF52DE;
+    --ios-separator: #E2E8F0;
+  }
+
+  .dark {
+    --ios-bg: #000000;
+    --ios-card: transparent;
+    --ios-card-elevated: #000000;
+    --ios-border: rgba(39, 39, 42, 0.45);
+    --ios-text: #FFFFFF;
+    --ios-text-secondary: #A1A1AA;
+    --ios-text-tertiary: #71717A;
+    --ios-blue: #0A84FF;
+    --ios-green: #30D158;
+    --ios-amber: #FF9F0A;
+    --ios-red: #FF453A;
+    --ios-purple: #BF5AF2;
+    --ios-separator: rgba(39, 39, 42, 0.4);
+    color-scheme: dark;
+  }
+}
+
+select {
+  color-scheme: light;
+}
+
+.dark select,
+[data-theme="dark"] select {
+  color-scheme: dark;
+  background-color: #000000;
+  color: #FFFFFF;
+}
+
+option {
+  background-color: #FFFFFF;
+  color: #0F172A;
+}
+
+.dark option,
+[data-theme="dark"] option {
+  background-color: #09090b;
+  color: #FFFFFF;
+}
+
+/* ========================================================================= */
+/* PURE BLACK DASHBOARD & SUBTLE BORDER ARCHITECTURE                         */
+/* ========================================================================= */
+.dark html,
+.dark body {
+  background-color: #000000 !important;
+}
+
+/* Neutralize solid grey cards and containers in dark mode */
+.dark .dashboard-card,
+.dark [data-card="true"] {
+  background-color: transparent !important;
+  border-color: rgba(39, 39, 42, 0.45) !important;
+  box-shadow: none !important;
+}
+
+/* Data Tables: Transparent surface with ultra-subtle dividers */
+.dark table {
+  background-color: transparent !important;
+}
+
+.dark thead,
+.dark thead tr {
+  background-color: rgba(0, 0, 0, 0.6) !important;
+  border-bottom: 1px solid rgba(39, 39, 42, 0.45) !important;
+}
+
+.dark thead th {
+  border-color: rgba(39, 39, 42, 0.45) !important;
+}
+
+.dark tbody tr {
+  background-color: transparent !important;
+  border-color: rgba(39, 39, 42, 0.35) !important;
+}
+
+.dark tbody tr:hover {
+  background-color: rgba(24, 24, 27, 0.4) !important;
+}
+
+.dark td {
+  border-color: rgba(39, 39, 42, 0.35) !important;
+}
+
+/* Sticky Action Cells in Data Tables */
+.dark td[class*="sticky"],
+.dark th[class*="sticky"] {
+  background-color: #000000 !important;
+  border-color: rgba(39, 39, 42, 0.45) !important;
+}
+
+.dark tr:hover td[class*="sticky"] {
+  background-color: #0d0d10 !important;
+}
+
+body {
+  background-color: var(--ios-bg);
+  color: var(--ios-text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "Inter", sans-serif;
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* RTL Typography & Direction Handling */
+[dir="rtl"] {
+  font-family: var(--font-cairo), "Cairo", "Tajawal", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0;
+}
+
+[dir="ltr"] {
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+}
+
+/* Explicit Arabic font class */
+.font-arabic {
+  font-family: var(--font-cairo), "Cairo", "Tajawal", -apple-system, BlinkMacSystemFont, sans-serif !important;
+  letter-spacing: 0 !important;
+}
+
+/* Numeric & Code Isolation to prevent reverse digits in RTL */
+.numeric-data,
+.tabular-nums,
+.font-mono,
+code,
+pre,
+[data-dir="isolate"] {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+
+/* Custom ultra-thin iOS scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(142, 142, 147, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(142, 142, 147, 0.5);
+}
+
+/* iOS Animations */
+@keyframes dynamicIslandExpand {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slideInRight {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleUp {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-dynamicIslandExpand {
+  animation: dynamicIslandExpand 0.35s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+.animate-slideInRight {
+  animation: slideInRight 0.3s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+.animate-slideInLeft {
+  animation: slideInLeft 0.3s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+.animate-scaleUp {
+  animation: scaleUp 0.25s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+/* Mode Focus Sequential Card Transitions */
+@keyframes cardSlideInNextLTR {
+  0% {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes cardSlideInNextRTL {
+  0% {
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes cardSlideInPrevLTR {
+  0% {
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes cardSlideInPrevRTL {
+  0% {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-cardSlideNext {
+  animation: cardSlideInNextLTR 0.28s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+[dir="rtl"] .animate-cardSlideNext,
+.rtl .animate-cardSlideNext {
+  animation: cardSlideInNextRTL 0.28s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+.animate-cardSlidePrev {
+  animation: cardSlideInPrevLTR 0.28s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+[dir="rtl"] .animate-cardSlidePrev,
+.rtl .animate-cardSlidePrev {
+  animation: cardSlideInPrevRTL 0.28s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm 6mm;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    font-size: 10.5px !important;
+    line-height: 1.3 !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Do not print site photos, logos, avatars, icons, or banners */
+  img,
+  picture,
+  svg:not(.pv-print-icon) {
+    display: none !important;
+  }
+
+  /* Hide all dashboard chrome: sidebars, navigation bars, headers, toasts, modals, drawers */
+  aside,
+  header,
+  nav,
+  [role="dialog"],
+  [aria-modal="true"],
+  .print\:hidden {
+    display: none !important;
+  }
+
+  /* Neutralize all parent background colors, borders, and box shadows */
+  main,
+  section,
+  div {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    outline: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* Unravel all dashboard flexbox/height constraints on ancestors */
+  body > div,
+  main,
+  main > div {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  /* Printable PV container strictly fitted to A4 dimensions with zero outer border */
+  .printable-pv-root {
+    box-sizing: border-box !important;
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+
+  /* Refined, professional subtle borders for official document tables */
+  .printable-pv-table-wrapper {
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+
+  .printable-pv-root table {
+    width: 100% !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+    color: #000000 !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+
+  .printable-pv-root th,
+  .printable-pv-root td {
+    border: 1px solid #cbd5e1 !important;
+    color: #000000 !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+
+  .printable-pv-root thead {
+    display: table-header-group !important;
+  }
+
+  .printable-pv-root tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .printable-pv-signature-box {
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .printable-pv-header-divider {
+    border-bottom: 1px solid #94a3b8 !important;
+  }
+
+  .printable-pv-footer-divider {
+    border-top: 1px solid #94a3b8 !important;
+  }
+}
+
+
+
+/* ========================================================================= */
+/* LIGHT MODE — macOS-STYLE SURFACES (dark mode is not affected)             */
+/* Window = light grey, content = white cards with hairline border + soft    */
+/* shadow, sidebar = translucent grey, controls & separators clearly visible */
+/* ========================================================================= */
+@layer base {
+  html:not(.dark):not([data-theme="dark"]) {
+    /* Neutral macOS greys replacing the near-white slate tints (light mode only) */
+    --color-slate-50: #f2f2f5;   /* window background, table headers, row hover */
+    --color-slate-100: #e8e8ed;  /* text fields, secondary buttons, chips        */
+    --color-slate-200: #d9d9df;  /* borders and separators                       */
+    --color-slate-300: #c4c4cb;  /* stronger borders, segmented-control tracks   */
+    --ios-bg: #f2f2f5;
+    --ios-border: #d9d9df;
+    --ios-separator: #e2e2e7;
+  }
+}
+
+html:not(.dark):not([data-theme="dark"]) body {
+  background-color: #f2f2f5;
+}
+
+/* Content cards & panels: white sheets lifted from the window */
+html:not(.dark):not([data-theme="dark"]) :is(.rounded-xl, .rounded-2xl, .rounded-3xl, .rounded-\[28px\]).bg-white.border {
+  border-color: rgba(0, 0, 0, 0.09);
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.03),
+    0 1px 3px rgba(0, 0, 0, 0.05),
+    0 8px 24px -12px rgba(0, 0, 0, 0.12);
+}
+
+/* Sidebar: translucent grey "vibrancy" like Finder / System Settings */
+html:not(.dark):not([data-theme="dark"]) aside.h-screen {
+  background-color: rgba(230, 230, 235, 0.82);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(180%) blur(24px);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+html:not(.dark):not([data-theme="dark"]) aside.h-screen .hover\:bg-slate-100:hover,
+html:not(.dark):not([data-theme="dark"]) aside.h-screen .hover\:bg-slate-50:hover {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+html:not(.dark):not([data-theme="dark"]) aside.h-screen .border-t {
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Text fields & selects: visible grey fill, white + accent ring when focused */
+html:not(.dark):not([data-theme="dark"]) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea).bg-slate-100,
+html:not(.dark):not([data-theme="dark"]) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea).bg-white {
+  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+html:not(.dark):not([data-theme="dark"]) :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus {
+  background-color: #ffffff;
+}
+
+/* Tables: clear header band and row separators */
+html:not(.dark):not([data-theme="dark"]) thead,
+html:not(.dark):not([data-theme="dark"]) thead tr {
+  border-bottom-color: rgba(0, 0, 0, 0.1);
+}
+html:not(.dark):not([data-theme="dark"]) tbody tr {
+  border-color: rgba(0, 0, 0, 0.07);
+}
+
+/* Secondary (grey) buttons: subtle edge so they read as buttons */
+html:not(.dark):not([data-theme="dark"]) button.bg-slate-100,
+html:not(.dark):not([data-theme="dark"]) a.bg-slate-100 {
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 1px 1px rgba(0, 0, 0, 0.04);
+}
